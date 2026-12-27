@@ -23,6 +23,8 @@ jobs:
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npx nx format:check
         env:
+          NX_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          NX_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
           NX_CLOUD_ACCESS_TOKEN: ${{ github.event_name == 'push' && secrets.NX_CLOUD_ACCESS_TOKEN || '' }}
       - run: npx nx show projects
         env:

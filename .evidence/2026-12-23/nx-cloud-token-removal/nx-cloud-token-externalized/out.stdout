@@ -1,0 +1,32 @@
+$ python3 /home/ubuntu/repos/hana-cli/.evidence/2026-12-23/nx-cloud-token-removal/nx-cloud-token-externalized/verify.py
+exit=0
+stdout:
+workflow yaml parses: True
+workflow token expression ok: True
+nx json parses: True
+nx cloud id ok: True
+nx token key absent: True
+old token value occurrences in tracked working tree: 0
+nxCloudAccessToken key occurrences in tracked working tree: 0
+
+stderr:
+
+
+$ ./node_modules/.bin/nx format:check
+exit=0
+stdout:
+
+stderr:
+
+
+$ ./node_modules/.bin/nx show projects
+exit=0
+stdout:
+workspace-plugin
+bind-hdi
+hana2cds
+cdsgen
+e2e
+sapops
+
+stderr:

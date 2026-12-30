@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "claim": "The exposed Nx Cloud access token is absent from the tracked working tree, nx.json uses nxCloudId, and the publish workflow reads NX_CLOUD_ACCESS_TOKEN from GitHub secrets.",
+  "slug": "nx-cloud-token-externalized",
+  "task_id": "sapops-hana-cli-nx-cloud-token-removal",
+  "agent": "Devin",
+  "session_id": "48adbe60739b4a77a56329cd89321c38",
+  "produced_at": "2026-12-23T05:59:30.624565Z",
+  "target_environment": "other",
+  "verification_method": "command",
+  "preconditions": [
+    "sapops/hana-cli was cloned from github.com and the working branch contained only the nx.json and publish.yml changes under review."
+  ],
+  "commands": [
+    {
+      "cmd": "python3 /home/ubuntu/repos/hana-cli/.evidence/2026-12-23/nx-cloud-token-removal/nx-cloud-token-externalized/verify.py",
+      "cwd": "/home/ubuntu/repos/hana-cli",
+      "exit_code": 0,
+      "duration_ms": 51,
+      "stdout_excerpt": "workflow yaml parses: True\nworkflow token expression ok: True\nnx json parses: True\nnx cloud id ok: True\nnx token key absent: True\nold token value occurrences in tracked working tree: 0\nnxCloudAccessToken key occurrences in tracked working tree: 0",
+      "stderr_excerpt": null
+    },
+    {
+      "cmd": "./node_modules/.bin/nx format:check",
+      "cwd": "/home/ubuntu/repos/hana-cli",
+      "exit_code": 0,
+      "duration_ms": 975,
+      "stdout_excerpt": "<empty stdout>",
+      "stderr_excerpt": null
+    },
+    {
+      "cmd": "./node_modules/.bin/nx show projects",
+      "cwd": "/home/ubuntu/repos/hana-cli",
+      "exit_code": 0,
+      "duration_ms": 144,
+      "stdout_excerpt": "workspace-plugin\nbind-hdi\nhana2cds\ncdsgen\ne2e\nsapops",
+      "stderr_excerpt": null
+    }
+  ],
+  "assertions": [
+    {
+      "name": "workflow-secret-expression",
+      "passed": true,
+      "evidence_quote": "workflow token expression ok: True"
+    },
+    {
+      "name": "nx-cloud-id-present",
+      "passed": true,
+      "evidence_quote": "nx cloud id ok: True"
+    },
+    {
+      "name": "committed-token-key-absent",
+      "passed": true,
+      "evidence_quote": "nx token key absent: True"
+    },
+    {
+      "name": "old-token-value-absent",
+      "passed": true,
+      "evidence_quote": "old token value occurrences in tracked working tree: 0"
+    },
+    {
+      "name": "nx-format-check-passed",
+      "passed": true,
+      "evidence_quote": "exit=0"
+    }
+  ],
+  "files_changed": [
+    "/home/ubuntu/repos/hana-cli/nx.json",
+    "/home/ubuntu/repos/hana-cli/.github/workflows/publish.yml"
+  ],
+  "artifacts": [
+    {
+      "kind": "log",
+      "path": "/home/ubuntu/repos/hana-cli/.evidence/2026-12-23/nx-cloud-token-removal/nx-cloud-token-externalized/out.stdout",
+      "sha256": "fc12fbf52a8fb914583f5b0c9842c7e2f15d870c5521bf5ba76e0a1306e332cd",
+      "content_excerpt": "old token value occurrences in tracked working tree: 0"
+    }
+  ],
+  "remaining_gaps": [
+    "No live Nx Cloud authentication was attempted because the replacement read-write token does not exist yet and remains a Petr post-merge action."
+  ],
+  "self_recheck": {
+    "performed": true,
+    "performed_at": "2026-12-23T05:59:30.624565Z",
+    "method": "re-read-file",
+    "result": "still-holds"
+  }
+}
